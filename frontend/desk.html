@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地质踏勘性能剖析看板</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    h1 { border-bottom: 2px solid #4a90d9; padding-bottom: 0.5rem; }
+    h2 { margin-top: 2rem; color: #2c5f8a; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .metric-card { background: #f0f5fa; border: 1px solid #c8d8e8; border-radius: 8px; padding: 1rem; }
+    .metric-card h3 { margin: 0 0 0.5rem; font-size: 0.9rem; color: #666; text-transform: uppercase; letter-spacing: 0.05em; }
+    .metric-card .value { font-size: 2rem; font-weight: 700; color: #1a3a5c; }
+    .metric-card .value.warn { color: #d97706; }
+    .metric-card .value.bad { color: #dc2626; }
+    .metric-card .unit { font-size: 0.85rem; color: #888; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; font-size: 0.9rem; }
+    th { background: #e8eef4; font-weight: 600; }
+    tr:hover td { background: #f5f8fb; }
+    .bar { height: 8px; border-radius: 4px; background: #4a90d9; min-width: 4px; transition: width 0.3s; }
+    .controls { margin: 1rem 0; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    button { padding: 0.5rem 1rem; border: 1px solid #4a90d9; background: #fff; color: #4a90d9; border-radius: 4px; cursor: pointer; font-size: 0.9rem; }
+    button:hover { background: #4a90d9; color: #fff; }
+    button.primary { background: #4a90d9; color: #fff; }
+    .summary { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    .summary.bad { background: #fde8e8; border-color: #f5a5a5; }
+  </style>
+</head>
+<body>
+  <nav><a href="/">返回工作台</a> · <a href="./performance-handoffs">性能报告交接</a></nav>
+  <main>
+    <h1>地质踏勘性能剖析看板</h1>
+    <p>实时监测浏览器端踏勘数据加载、渲染与存储性能指标</p>
+
+    <div class="controls">
+      <button id="refresh-btn" class="primary">刷新性能数据</button>
+      <button id="record-btn">记录当前快照</button>
+      <button id="export-btn">导出性能报告</button>
+      <button id="clear-btn">清除历史快照</button>
+    </div>
+
+    <div id="summary-section"></div>
+
+    <h2>核心性能指标</h2>
+    <div class="card-grid" id="metrics-grid"></div>
+
+    <h2>各模块数据量与渲染耗时</h2>
+    <table id="module-table">
+      <thead>
+        <tr><th>模块</th><th>记录数</th><th>读取耗时(ms)</th><th>序列化大小(KB)</th><th>渲染占比</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>踏勘路线联查</h2>
+    <div class="controls">
+      <label for="route-register">路线登记编号</label>
+      <input id="route-register" type="search">
+      <button id="route-lookup-btn" type="button">联查路线记录</button>
+    </div>
+    <section id="route-profile" aria-live="polite"></section>
+
+    <h2>历史快照对比</h2>
+    <div id="snapshot-list"></div>
+
+    <h2>跨模块数据流瓶颈</h2>
+    <div id="bottleneck-section"></div>
+  </main>
+  <script type="module" src="./desk.js"></script>
+</body>
+</html>
